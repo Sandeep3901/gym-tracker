@@ -1,0 +1,11 @@
+replicaCount: 2
+
+image:
+  repository: 127214172182.dkr.ecr.us-east-1.amazonaws.com/gym-tracker
+  pullPolicy: IfNotPresent
+  tag: "latest" # In production, CI/CD replaces this with the commit SHA
+
+service:
+  type: LoadBalancer # Exposes the app to the internet
+  port: 80
+  targetPort: 5000

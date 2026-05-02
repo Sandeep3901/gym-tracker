@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GymTrack</h1>
+            <p>Real-time member occupancy tracker</p>
+        </header>
+
+        <section class="card main-status">
+            <div class="status-header">
+                <div>
+                    <div class="label">MEMBERS INSIDE NOW</div>
+                    <div class="occupancy-large">
+                        <span id="current-occupancy">0</span>
+                    </div>
+                    <div class="capacity-info">of <span id="max-capacity">50</span> max capacity</div>
+                </div>
+                <div class="badge" id="status-badge">Low</div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="message-box" id="message-box">
+                Loading status...
+            </div>
+            <div class="percentage-used" id="percentage-used">0% of capacity used</div>
+        </section>
+
+        <section class="card controls">
+            <input type="text" id="member-name" placeholder="Member name (optional)">
+            <div class="button-group">
+                <button onclick="logAction('entry')" class="btn btn-entry">● Log entry</button>
+                <button onclick="logAction('exit')" class="btn btn-exit">● Log exit</button>
+            </div>
+        </section>
+
+        <section class="stats-row">
+            <div class="card stat-card">
+                <div class="label">Total entries today</div>
+                <div class="stat-value" id="total-entries">0</div>
+            </div>
+            <div class="card stat-card">
+                <div class="label">Total exits today</div>
+                <div class="stat-value" id="total-exits">0</div>
+            </div>
+            <div class="card stat-card">
+                <div class="label">Peak count today</div>
+                <div class="stat-value" id="peak-count">0</div>
+            </div>
+        </section>
+
+        <section class="card logs-section">
+            <div class="logs-header">
+                <h3>Activity log</h3>
+                <button onclick="clearLogs()" class="btn-clear">Clear all</button>
+            </div>
+            <div class="log-list" id="log-list">
+                <!-- Logs will be injected here -->
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
